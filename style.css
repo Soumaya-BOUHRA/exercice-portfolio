@@ -1,19 +1,23 @@
-/* ── IMPORT ROBOTO (instruction 4) ── */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
 
-/* ── RESET ── */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* ── BASE (instruction 4 : font Roboto) ── */
 body {
     font-family: 'Roboto', sans-serif;
-    background-color: #fdf6f0;
-    color: #2d2d2d;
+    background: linear-gradient(black, rgb(117, 117, 124));
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #fff;
     line-height: 1.7;
+}
+
+main {
+    min-height: 100vh;
+    padding: 0;
 }
 
 a {
@@ -21,11 +25,8 @@ a {
     color: inherit;
 }
 
-/* ════════════════════════════
-   NAVBAR (instruction 3 : inline)
-════════════════════════════ */
+/* ===== NAVBAR ===== */
 .navbar {
-    background-color: #2d2d2d;
     padding: 1rem 2.5rem;
     display: flex;
     align-items: center;
@@ -43,15 +44,14 @@ a {
     text-transform: uppercase;
 }
 
-/* instruction 3 : navbar inline */
 .nav-list {
     list-style: none;
-    display: inline-flex;   /* inline ! */
+    display: inline-flex;
     gap: 2rem;
 }
 
 .nav-item {
-    display: inline;        /* inline ! */
+    display: inline;
 }
 
 .nav-link {
@@ -67,55 +67,74 @@ a {
     color: #e8a87c;
 }
 
-/* ════════════════════════════
-   HOME
-════════════════════════════ */
+/* ===== SECTION HOME ===== */
 .section-home {
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
     padding: 4rem 2rem;
-    background-image: url('./SRC/WhatsApp\ Image\ 2026-06-16\ at\ 09.20.38.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     position: relative;
+    overflow: hidden;
 }
 
-/* Overlay sombre pour lisibilité du texte */
-.section-home::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        135deg,
-        rgba(0, 0, 0, 0.65) 0%,
-        rgba(232, 168, 124, 0.3) 100%
-    );
-    z-index: 0;
-}
-
-/* Le contenu passe au-dessus de l'overlay */
-.section-home * {
+.section-home .home1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    max-width: 1200px;
+    width: 100%;
+    flex-wrap: wrap;
     position: relative;
     z-index: 1;
 }
 
-/* Textes en blanc sur fond sombre */
+.section-home .home-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 550px;
+}
+
 .section-home h2 {
-    color: #e8a87c;
+    color: white;
+    margin: 0 0 10px 0;
+    font-size: 2.1rem;
+    letter-spacing: 1px;
 }
 
 .section-home h1 {
-    color: #ffffff;
+    color: #c98c5b;
     text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    line-height: 1.3;
+    margin: 0 0 15px 0;
+    font-size: 3.2rem;
 }
 
 .section-home p {
     color: rgba(255, 255, 255, 0.8);
+    text-align: justify;
+    line-height: 1.6;
+    margin: 0 0 25px 0;
+}
+
+.section-home .home-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.section-home a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    border: 1px solid;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s ease;
 }
 
 .section-home a:first-of-type {
@@ -129,23 +148,54 @@ a {
     color: #fff;
 }
 
-.section-home a:last-of-type:hover {
+.section-home a:hover {
     background-color: #fff;
     color: #2d2d2d;
 }
 
+.section-home img {
+    width: 400px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
 
-/* ════════════════════════════
-   ABOUT
-════════════════════════════ */
+@media (max-width: 768px) {
+    .section-home .home1 {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .section-home .home-text {
+        align-items: center;
+        text-align: center;
+        max-width: 100%;
+    }
+    .section-home p {
+        text-align: center;
+    }
+    .section-home img {
+        width: 250px;
+        height: 250px;
+    }
+    .section-home h1 {
+        font-size: 1.6rem;
+    }
+}
+
+/* ===== SECTION ABOUT ===== */
 .section-about {
     padding: 5rem 2rem;
     max-width: 800px;
     margin: 0 auto;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .section-about h2 {
+    color: #fff;
     font-size: 1.6rem;
     font-weight: 700;
     letter-spacing: 4px;
@@ -162,31 +212,25 @@ a {
     margin: 0.6rem auto 2rem;
 }
 
-.section-about ul {
-    list-style: none;
-    display: inline-flex;    /* inline ! */
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-}
-
 .section-about ul li {
-    display: inline-block;   /* inline ! */
-    background: #2d2d2d;
-    color: #fdf6f0;
-    padding: 0.45rem 1.2rem;
-    font-size: 0.82rem;
-    letter-spacing: 1px;
-    font-weight: 500;
-    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    font-size: 1.5rem;
+    border-radius: 50px;
 }
 
-/* ════════════════════════════
-   WORK
-════════════════════════════ */
+.section-about ul li i {
+    font-size: 1.3rem;
+}
+
+/* ===== SECTION WORK ===== */
 .section-work {
+    color: #fff;
     padding: 5rem 2rem;
-    background-color: #f0e6da;
     text-align: center;
 }
 
@@ -215,28 +259,28 @@ a {
 }
 
 .section-work video {
-    border: 4px solid #2d2d2d;
     max-width: 100%;
 }
 
 .section-work article {
-    background: #fff;
+    background: rgba(255, 255, 255, 0.06);
     border-top: 4px solid #e8a87c;
     padding: 2rem;
     max-width: 560px;
     width: 100%;
     text-align: left;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
 .section-work article h3 {
     font-size: 1.1rem;
     font-weight: 700;
     margin-bottom: 0.6rem;
+    color: #fff;
 }
 
 .section-work article p {
-    color: #666;
+    color: rgba(255, 255, 255, 0.75);
     font-size: 0.9rem;
     margin-bottom: 0.75rem;
 }
@@ -244,7 +288,7 @@ a {
 .section-work article ul {
     list-style: disc;
     padding-left: 1.2rem;
-    color: #555;
+    color: rgba(255, 255, 255, 0.7);
     font-size: 0.88rem;
     margin-bottom: 1rem;
 }
@@ -260,9 +304,27 @@ a {
     color: #c07040;
 }
 
-/* ════════════════════════════
-   RESUME
-════════════════════════════ */
+/* ===== SECTIONS ROW (about + work side by side) ===== */
+.sections-row {
+    display: flex;
+    align-items: stretch;
+}
+
+.sections-row .section-about,
+.sections-row .section-work {
+    flex: 1;
+    max-width: none;
+    margin: 0;
+    padding-bottom: 3rem;
+}
+
+@media (max-width: 600px) {
+    .sections-row {
+        flex-direction: column;
+    }
+}
+
+/* ===== SECTION RESUME ===== */
 .section-resume {
     padding: 5rem 2rem;
     max-width: 900px;
@@ -276,6 +338,7 @@ a {
     letter-spacing: 4px;
     text-transform: uppercase;
     margin-bottom: 0.5rem;
+    color: #fff;
 }
 
 .section-resume h2::after {
@@ -283,7 +346,7 @@ a {
     display: block;
     width: 50px;
     height: 3px;
-    background: #e8a87c;
+    background-color: #e8a87c;
     margin: 0.6rem auto 2rem;
 }
 
@@ -294,8 +357,8 @@ a {
 .section-resume > div:first-of-type a {
     display: inline-block;
     padding: 0.8rem 2.2rem;
-    background: #2d2d2d;
-    color: #fdf6f0;
+    background: #e8a87c;
+    color: #fff;
     font-size: 0.82rem;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -304,7 +367,7 @@ a {
 }
 
 .section-resume > div:first-of-type a:hover {
-    background: #e8a87c;
+    background: #c07040;
 }
 
 .section-resume > div:last-of-type {
@@ -315,10 +378,10 @@ a {
 }
 
 .section-resume > div:last-of-type > div {
-    background: #fff;
+    background: rgba(255, 255, 255, 0.06);
     border-top: 4px solid #e8a87c;
     padding: 1.5rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
 .section-resume h3 {
@@ -332,23 +395,20 @@ a {
 
 .section-resume p {
     font-size: 0.88rem;
-    color: #555;
+    color: rgba(255, 255, 255, 0.75);
     font-weight: 300;
 }
 
-/* ════════════════════════════
-   CONTACT
-════════════════════════════ */
+/* ===== SECTION CONTACT ===== */
 .section-contact {
     padding: 5rem 2rem;
-    background-color: #f0e6da;
     text-align: center;
 }
 
 .section-contact h2 {
     font-size: 1.1rem;
     font-weight: 400;
-    color: #2d2d2d;
+    color: #fff;
     max-width: 480px;
     margin: 0 auto 2.5rem;
     line-height: 1.6;
@@ -366,7 +426,7 @@ label {
     font-size: 0.75rem;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #555;
+    color: rgba(255, 255, 255, 0.75);
     font-weight: 500;
     margin-bottom: 0.3rem;
 }
@@ -377,13 +437,20 @@ textarea,
 select {
     width: 100%;
     padding: 0.75rem 1rem;
-    border: 1px solid #ccc;
-    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
     font-family: 'Roboto', sans-serif;
     font-size: 0.9rem;
     margin-bottom: 1.25rem;
     outline: none;
     transition: border-color 0.2s;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
 }
 
 input[type="text"]:focus,
@@ -407,8 +474,8 @@ button[type="submit"] {
     display: block;
     width: 100%;
     padding: 1rem;
-    background: #2d2d2d;
-    color: #fdf6f0;
+    background: #e8a87c;
+    color: #fff;
     border: none;
     font-family: 'Roboto', sans-serif;
     font-size: 0.85rem;
@@ -420,14 +487,11 @@ button[type="submit"] {
 }
 
 button[type="submit"]:hover {
-    background: #e8a87c;
+    background: #c07040;
 }
 
-/* ════════════════════════════
-   FOOTER
-════════════════════════════ */
+/* ===== FOOTER ===== */
 .footer {
-    background-color: #2d2d2d;
     color: #aaa;
     text-align: center;
     padding: 2rem;
@@ -446,16 +510,14 @@ button[type="submit"]:hover {
     font-size: 0.8rem;
     letter-spacing: 1px;
     transition: color 0.2s;
-    display: inline;    /* inline ! */
+    display: inline;
 }
 
 .footer nav a:hover {
     color: #e8a87c;
 }
 
-/* ════════════════════════════
-   RESPONSIVE
-════════════════════════════ */
+/* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
     .navbar {
         flex-direction: column;
